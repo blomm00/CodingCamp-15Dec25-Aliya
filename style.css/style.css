@@ -1,0 +1,102 @@
+/* Reset Dasar */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+/* Header & Nav */
+.main-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 40px; border-bottom: 2px solid #ddd;
+}
+.logo img { height: 50px; width: auto; }
+.main-nav { display: flex; }
+.main-nav a {
+    text-decoration: none; color: black; padding: 8px 20px;
+    border: 1px solid black; border-right: none; background: white;
+}
+.main-nav a:last-child { border-right: 1px solid black; }
+
+/* Content Padding */
+.section-content { padding: 40px; }
+.section-title { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+
+/* --- CSS KHUSUS FORM  --- */
+
+/* Wadah Utama (Kiri Form, Kanan Result) */
+.container-message {
+    display: flex;
+    gap: 50px; /* Jarak antara form dan kotak hasil */
+    justify-content: space-between;
+}
+
+/* Sisi Kiri (Form) */
+.form-side {
+    flex: 1; /* Mengambil sisa ruang */
+    max-width: 600px;
+}
+
+/* Baris per input (Label - Titik Dua - Input) */
+.input-group {
+    display: flex;
+    align-items: center; /* Rata tengah vertikal */
+    margin-bottom: 15px;
+}
+
+.align-top {
+    align-items: flex-start; /* Khusus textarea biar label di atas */
+}
+
+/* Mengatur lebar label agar sejajar */
+.input-group label {
+    width: 120px; /* Lebar tetap untuk label "Nama", "Tgl Lahir", dll */
+    font-weight: normal;
+}
+
+.colon {
+    width: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Mengatur Input Box */
+.input-group input[type="text"],
+.input-group input[type="date"],
+.input-group textarea {
+    flex: 1; /* Lebar input memenuhi sisa ruang */
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+/* Radio Button Styling */
+.radio-group { display: flex; gap: 15px; align-items: center; }
+.radio-label { width: auto !important; margin-left: 5px; }
+
+/* Tombol Submit */
+.btn-submit {
+    width: 100%;
+    padding: 10px;
+    background-color: #eee;
+    border: 1px solid black;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+.btn-submit:hover { background-color: #ddd; }
+
+/* Sisi Kanan (Result Box) */
+.result-side {
+    flex: 1;
+    border: 2px solid black; /* Garis kotak tebal */
+    padding: 20px;
+    height: fit-content; /* Tinggi menyesuaikan isi */
+    min-height: 250px;
+}
+
+/* Responsive Mobile (Tumpuk ke bawah jika layar kecil) */
+@media (max-width: 768px) {
+    .container-message { flex-direction: column; }
+    .input-group { flex-direction: column; align-items: flex-start; }
+    .input-group label { width: 100%; margin-bottom: 5px; }
+    .colon { display: none; } /* Sembunyikan titik dua di HP */
+    .input-group input, .input-group textarea { width: 100%; }
+}
